@@ -1,0 +1,48 @@
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-semibold text-gray-800">
+  Product List
+</h2>
+<button
+  routerLink="create"
+  class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition"
+>
+  New Product
+</button>
+
+</div>
+<div class="space-y-4">
+  <div class="overflow-x-auto rounded-xl shadow-sm border border-gray-200">
+    <table class="min-w-full text-sm text-left text-gray-700">
+      <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-5">No</th>
+          <th class="px-4 py-5">Nama</th>
+          <th class="px-4 py-5">Harga</th>
+          <th class="px-4 py-5">Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        @for (p of products; track p.id) {
+          <tr class="hover:bg-gray-50 transition">
+            <td class="px-4 py-3">{{ p.id }}</td>
+            <td class="px-4 py-3 font-medium text-gray-900">
+              {{ p.name }}
+            </td>
+            <td class="px-4 py-3">
+              Rp {{ p.price }}
+            </td>
+            <td class="px-4 py-3 text-gray-600">
+              {{ p.description }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (products.length === 0) {
+    <p class="text-center text-gray-500 mt-6">
+      Tidak ada data produk
+    </p>
+  }
+</div>
